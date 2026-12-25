@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eef8ff">
+<title>Ôn tập Toán lớp 1</title>
+<style>
+:root{--blue:#2878c7;--ink:#26364a;--muted:#718096;--green:#1c9b62;--red:#d94b55;--yellow:#fff3c4}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#edf8ff,#fff8e8);font-family:Arial,"Segoe UI",sans-serif;color:var(--ink);font-size:17px}
+.wrap{max-width:900px;margin:auto;padding:20px 14px 40px}
+header{text-align:center;padding:20px 12px 12px}
+h1{margin:0;color:#1767ad;font-size:clamp(25px,5vw,38px)}
+.sub{color:#63758a;margin:9px 0 0}
+.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0}
+button{border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:16px;cursor:pointer;transition:.15s}
+button:active{transform:scale(.98)}
+.btn-restart{background:#ffcf65;color:#503900;box-shadow:0 3px 0 #e4ad3e}
+.btn-submit{background:#168b58;color:white;box-shadow:0 4px 0 #0b6840;width:100%;font-size:19px;padding:16px}
+.progressbox,.result,.question{background:white;border-radius:18px;box-shadow:0 5px 18px #26496b12}
+.progressbox{padding:13px 16px;flex:1;min-width:220px}
+.progressline{height:10px;background:#e9eef4;border-radius:99px;overflow:hidden;margin-top:8px}
+.progressfill{height:100%;width:0;background:#38a879;transition:width .2s}
+#progressText{font-size:14px;color:#65758a}
+.question-list{display:grid;gap:14px}
+.question{padding:17px;border:2px solid transparent}
+.question.unanswered{border-color:#e4e9ef}
+.question.correct{border-color:#71cda0;background:#f3fff8}
+.question.wrong{border-color:#ef9298;background:#fff6f6}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}
+.qnum{flex:none;width:34px;height:34px;border-radius:11px;background:#e9f3ff;color:#1767ad;display:grid;place-items:center;font-weight:800}
+.qtext{font-weight:700;line-height:1.45;padding-top:5px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.option{background:#f3f7fb;color:#26364a;border:2px solid #e3eaf1;text-align:left;min-height:52px;line-height:1.35}
+.option:hover{border-color:#7ab3e7;background:#edf6ff}
+.option.selected{border-color:#2878c7;background:#e5f2ff;color:#155b9d}
+.question.correct .option.selected{border-color:var(--green);background:#dff7e9;color:#126b43}
+.question.wrong .option.selected{border-color:var(--red);background:#ffe4e5;color:#a92c36}
+.feedback{font-size:14px;font-weight:700;margin-top:10px;min-height:18px}
+.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.feedback.pending{color:#7b8794}
+.result{display:none;margin:20px 0;padding:20px;text-align:center;border:2px solid #d9e9f7}
+.result h2{margin:0 0 8px;color:#1767ad}
+.score{font-size:32px;font-weight:800;color:#168b58;margin:8px}
+.bottom{margin-top:22px}
+.note{font-size:13px;color:#7b8794;text-align:center;margin-top:18px}
+@media(max-width:560px){.options{grid-template-columns:1fr}.option{text-align:left}.wrap{padding:12px 10px 28px}.question{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🌟 ÔN TẬP TOÁN LỚP 1 🌟</h1>
+  <p class="sub">Em hãy đọc kĩ câu hỏi và chọn một đáp án đúng nhé!</p>
+</header>
+
+<div class="topbar">
+  <button class="btn-restart" id="restartBtn">↻ LÀM LẠI</button>
+  <div class="progressbox">
+    <div><strong id="progressText">Đã hoàn thành 0/14 câu</strong></div>
+    <div class="progressline"><div class="progressfill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<div id="result" class="result" aria-live="polite"></div>
+<main id="quiz" class="question-list"></main>
+
+<div class="bottom">
+  <button class="btn-submit" id="submitBtn">📩 NỘP BÀI – CHẤM ĐIỂM</button>
+  <p class="note">Bài làm được tự động lưu trên thiết bị này. Em có thể quay lại làm tiếp nếu chưa hoàn thành.</p>
+</div>
+</div>
+<script>
+const originalQuestions = [
+ {q:"Dãy số được viết theo thứ tự từ bé đến lớn:",o:["1, 5, 9","9, 5, 1","9, 1, 5"],a:["1, 5, 9"]},
+ {q:"Dãy số được viết theo thứ tự lớn dần:",o:["3, 7, 9","9, 7, 3","3, 9, 7"],a:["3, 7, 9"]},
+ {q:"Dãy số được viết theo thứ tự từ lớn đến bé:",o:["5, 2, 8","8, 5, 2","2, 5, 8"],a:["8, 5, 2"]},
+ {q:"Dãy số được viết theo thứ tự từ bé dần:",o:["3, 7, 10","3, 7, 10","10, 7, 3"],a:["3, 7, 10"]},
+ {q:"Dãy số được viết theo thứ tự tăng dần:",o:["4, 7, 0, 3","0, 3, 4, 7","7, 4, 3, 0"],a:["0, 3, 4, 7"]},
+ {q:"Dãy số được viết theo thứ tự giảm dần:",o:["7, 0, 9, 3","0, 3, 7, 9","9, 7, 3, 0"],a:["9, 7, 3, 0"]},
+ {q:"Dãy số được viết theo thứ tự từ lớn đến bé:",o:["3, 7, 5, 9","3, 5, 7, 9","9, 7, 5, 3"],a:["9, 7, 5, 3"]},
+ {q:"Dãy số được viết theo thứ tự bé dần:",o:["5, 2, 8, 1","8, 5, 2, 1","1, 2, 5, 8"],a:["1, 2, 5, 8"]},
+ {q:"Dãy số được viết theo thứ tự từ lớn dần:",o:["3, 4, 7, 9","9, 7, 4, 3","4, 3, 9, 7"],a:["3, 4, 7, 9"]},
+ {q:"Dãy số được viết theo thứ tự từ lớn đến bé:",o:["1, 5, 9, 7","9, 7, 5, 1","1, 5, 7, 9"],a:["9, 7, 5, 1"]},
+ {q:"Số bé nhất có một chữ số là:",o:["1","0","9"],a:["0"]},
+ {q:"Số lớn nhất có một chữ số là:",o:["0","10","9"],a:["9"]},
+ {q:"Trong các số: 5, 9, 6, 1. Số lớn nhất là:",o:["6","9","1"],a:["9"]},
+ {q:"Trong các số: 7, 2, 10, 1. Số bé nhất là:",o:["1","10","9"],a:["1"]}
+];
+
+const STORAGE_KEY = "onTapToanLop1_v1";
+let questions = [];
+let answers = {};
+let submitted = false;
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function freshQuiz(){
+  questions=shuffle(originalQuestions.map((item,index)=>({
+    ...item, id:index, o:shuffle(item.o)
+  })));
+  answers={}; submitted=false;
+  save(); render();
+}
+function save(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({questions,answers,submitted:false}));
+}
+function load(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(saved && Array.isArray(saved.questions) && saved.questions.length===originalQuestions.length){
+      questions=saved.questions;answers=saved.answers||{};submitted=false;return true;
+    }
+  }catch(e){}
+  return false;
+}
+function isCorrect(q){
+  return q.a.includes(answers[q.id]);
+}
+function render(){
+  const quiz=document.getElementById("quiz");
+  quiz.innerHTML="";
+  questions.forEach((q,index)=>{
+    const chosen=answers[q.id];
+    const done=chosen!==undefined;
+    const correct=done && isCorrect(q);
+    const card=document.createElement("section");
+    card.className="question "+(!done?"unanswered":correct?"correct":"wrong");
+    const head=document.createElement("div");head.className="qhead";
+    const num=document.createElement("div");num.className="qnum";num.textContent=index+1;
+    const title=document.createElement("div");title.className="qtext";title.textContent=q.q;
+    head.append(num,title);card.append(head);
+    const opts=document.createElement("div");opts.className="options";
+    q.o.forEach((option,i)=>{
+      const btn=document.createElement("button");
+      btn.type="button";btn.className="option"+(chosen===option?" selected":"");
+      btn.textContent=String.fromCharCode(65+i)+". "+option;
+      btn.disabled=submitted;
+      btn.addEventListener("click",()=>{answers[q.id]=option;save();render();});
+      opts.append(btn);
+    });
+    card.append(opts);
+    const fb=document.createElement("div");fb.className="feedback";
+    if(!done){fb.textContent="Chưa làm";fb.classList.add("pending");}
+    else if(correct){fb.textContent="✓ Chính xác!";fb.classList.add("good");}
+    else{fb.textContent="✗ Chưa đúng";fb.classList.add("bad");}
+    card.append(fb);quiz.append(card);
+  });
+  updateProgress();
+}
+function updateProgress(){
+  const count=Object.keys(answers).length;
+  document.getElementById("progressText").textContent=`Đã hoàn thành ${count}/${questions.length} câu`;
+  document.getElementById("progressFill").style.width=(count/questions.length*100)+"%";
+}
+document.getElementById("submitBtn").addEventListener("click",()=>{
+  const missing=questions.filter(q=>answers[q.id]===undefined);
+  if(missing.length){
+    const nums=missing.map(q=>questions.indexOf(q)+1).join(", ");
+    alert(`Em còn ${missing.length} câu chưa làm (câu ${nums}). Hãy hoàn thành tất cả câu hỏi rồi nộp bài nhé!`);
+    const first=missing[0];
+    const el=[...document.querySelectorAll(".question")][questions.indexOf(first)];
+    el?.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  const right=questions.filter(isCorrect).length;
+  const wrong=questions.length-right;
+  const result=document.getElementById("result");
+  result.style.display="block";
+  result.innerHTML=`<h2>🎉 KẾT QUẢ CỦA EM</h2><div class="score">${right}/${questions.length} điểm</div><p>✅ Số câu đúng: <strong>${right}</strong></p><p>❌ Số câu sai: <strong>${wrong}</strong></p><p>${right===questions.length?"Xuất sắc! Em đã trả lời đúng tất cả câu hỏi!": "Cố gắng ôn tập và luyện thêm nhé!"}</p>`;
+  document.getElementById("submitBtn").disabled=true;
+  document.getElementById("submitBtn").textContent="ĐÃ NỘP BÀI";
+  document.getElementById("submitBtn").style.opacity=".65";
+  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+  // Sau khi chấm, hiển thị đáp án đúng của từng câu
+  questions.forEach((q,index)=>{
+    if(!isCorrect(q)){
+      const card=document.querySelectorAll(".question")[index];
+      const fb=card.querySelector(".feedback");
+      fb.textContent="✗ Đáp án đúng: "+q.a[0];
+    }
+  });
+  localStorage.removeItem(STORAGE_KEY);
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("restartBtn").addEventListener("click",()=>{
+  if(confirm("Em muốn làm lại từ đầu với thứ tự câu hỏi và đáp án được đảo mới chứ?")){
+    document.getElementById("result").style.display="none";
+    const submit=document.getElementById("submitBtn");
+    submit.disabled=false;submit.textContent="📩 NỘP BÀI – CHẤM ĐIỂM";submit.style.opacity="1";
+    freshQuiz();window.scrollTo({top:0,behavior:"smooth"});
+  }
+});
+if(!load()) freshQuiz(); else render();
+</script>
+</body>
+</html>
