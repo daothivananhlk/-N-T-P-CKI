@@ -3,198 +3,188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eef8ff">
+<meta name="theme-color" content="#f5f9ff">
 <title>Ôn tập Toán lớp 1</title>
 <style>
-:root{--blue:#2878c7;--ink:#26364a;--muted:#718096;--green:#1c9b62;--red:#d94b55;--yellow:#fff3c4}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#edf8ff,#fff8e8);font-family:Arial,"Segoe UI",sans-serif;color:var(--ink);font-size:17px}
-.wrap{max-width:900px;margin:auto;padding:20px 14px 40px}
-header{text-align:center;padding:20px 12px 12px}
-h1{margin:0;color:#1767ad;font-size:clamp(25px,5vw,38px)}
-.sub{color:#63758a;margin:9px 0 0}
-.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0}
-button{border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:16px;cursor:pointer;transition:.15s}
-button:active{transform:scale(.98)}
-.btn-restart{background:#ffcf65;color:#503900;box-shadow:0 3px 0 #e4ad3e}
-.btn-submit{background:#168b58;color:white;box-shadow:0 4px 0 #0b6840;width:100%;font-size:19px;padding:16px}
-.progressbox,.result,.question{background:white;border-radius:18px;box-shadow:0 5px 18px #26496b12}
-.progressbox{padding:13px 16px;flex:1;min-width:220px}
-.progressline{height:10px;background:#e9eef4;border-radius:99px;overflow:hidden;margin-top:8px}
-.progressfill{height:100%;width:0;background:#38a879;transition:width .2s}
-#progressText{font-size:14px;color:#65758a}
-.question-list{display:grid;gap:14px}
-.question{padding:17px;border:2px solid transparent}
-.question.unanswered{border-color:#e4e9ef}
-.question.correct{border-color:#71cda0;background:#f3fff8}
-.question.wrong{border-color:#ef9298;background:#fff6f6}
-.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}
-.qnum{flex:none;width:34px;height:34px;border-radius:11px;background:#e9f3ff;color:#1767ad;display:grid;place-items:center;font-weight:800}
-.qtext{font-weight:700;line-height:1.45;padding-top:5px}
-.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.option{background:#f3f7fb;color:#26364a;border:2px solid #e3eaf1;text-align:left;min-height:52px;line-height:1.35}
-.option:hover{border-color:#7ab3e7;background:#edf6ff}
-.option.selected{border-color:#2878c7;background:#e5f2ff;color:#155b9d}
-.question.correct .option.selected{border-color:var(--green);background:#dff7e9;color:#126b43}
-.question.wrong .option.selected{border-color:var(--red);background:#ffe4e5;color:#a92c36}
-.feedback{font-size:14px;font-weight:700;margin-top:10px;min-height:18px}
-.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.feedback.pending{color:#7b8794}
-.result{display:none;margin:20px 0;padding:20px;text-align:center;border:2px solid #d9e9f7}
-.result h2{margin:0 0 8px;color:#1767ad}
-.score{font-size:32px;font-weight:800;color:#168b58;margin:8px}
-.bottom{margin-top:22px}
-.note{font-size:13px;color:#7b8794;text-align:center;margin-top:18px}
-@media(max-width:560px){.options{grid-template-columns:1fr}.option{text-align:left}.wrap{padding:12px 10px 28px}.question{padding:14px}}
+:root{--blue:#2764c5;--ink:#20304a;--muted:#68758b;--bg:#f3f7fd;--line:#dce5f2;--green:#dff6e7;--green-b:#239653;--red:#ffe5e5;--red-b:#d83b45;--gray:#edf1f6;--yellow:#fff4ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:17px}
+header{background:linear-gradient(120deg,#dcecff,#f0e9ff);padding:26px 16px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);color:#204f9b}header p{margin:0;color:#52627b}
+main{max-width:900px;margin:22px auto;padding:0 14px 40px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #233b5b0a}
+.top-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer}
+button:focus-visible,.option:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.primary{background:var(--blue);color:white}.secondary{background:#e8effa;color:#234c87}.danger{background:#fff0f0;color:#b42b35}
+#progress{font-weight:700;color:#38577f}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--gray);border:1px solid #cbd4e1}.dot.ok{background:var(--green);border-color:var(--green-b)}.dot.bad{background:var(--red);border-color:var(--red-b)}
+.question{border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0;background:#fff}
+.question.unanswered{border-left:6px solid #aeb8c7}.question.correct{background:#f4fff7;border-color:#8ed1a5}.question.wrong{background:#fff7f7;border-color:#eea0a4}
+.qtitle{font-weight:700;line-height:1.5;margin-bottom:12px}.qnum{display:inline-flex;align-items:center;justify-content:center;background:#eaf1ff;color:#2858a4;width:30px;height:30px;border-radius:50%;margin-right:8px}
+.options{display:grid;grid-template-columns:1fr;gap:9px}
+.option{display:flex;align-items:center;gap:10px;text-align:left;background:#f4f7fb;color:var(--ink);border:2px solid transparent;padding:12px 14px;border-radius:12px;font-weight:500;width:100%;min-height:48px}
+.option .letter{font-weight:700;color:#49658e;min-width:24px}
+.option.selected{border-color:#4e83d8;background:#edf4ff}
+.option.correct-answer{background:var(--green);border-color:var(--green-b);color:#145c31}
+.option.wrong-answer{background:var(--red);border-color:var(--red-b);color:#8d1d25}
+.option:disabled{cursor:default;opacity:1}
+.feedback{font-size:14px;font-weight:700;margin-top:10px}.feedback.good{color:#188144}.feedback.bad{color:#c12d36}
+.status{font-size:14px;color:var(--muted);margin-top:7px}
+#result{display:none;margin-top:14px;padding:18px;border-radius:14px;background:#edf5ff;border:1px solid #c7dbf6}
+#result h2{margin:0 0 8px;color:#204f9b}#result strong{font-size:25px}
+#incomplete{display:none;background:var(--yellow);border:1px solid #efd47b;color:#755400;border-radius:12px;padding:12px;margin:12px 0;font-weight:700}
+.bottom-submit{text-align:center;padding:22px 12px}.bottom-submit button{min-width:220px;padding:15px 24px;font-size:18px}
+footer{text-align:center;color:#78869a;font-size:13px;padding:20px}
+@media(min-width:650px){.options{grid-template-columns:repeat(3,minmax(0,1fr))}.option{align-items:flex-start}}
 </style>
 </head>
 <body>
-<div class="wrap">
 <header>
   <h1>🌟 ÔN TẬP TOÁN LỚP 1 🌟</h1>
-  <p class="sub">Em hãy đọc kĩ câu hỏi và chọn một đáp án đúng nhé!</p>
+  <p>Bé đọc kĩ câu hỏi, chọn một đáp án đúng nhé!</p>
 </header>
+<main>
+  <section class="panel">
+    <div class="top-actions">
+      <div id="progress">Đã làm: 0/14 câu</div>
+      <button class="secondary" id="resumeBtn" type="button">↻ Tiếp tục bài đang làm</button>
+      <button class="danger" id="retryTop" type="button">⟲ Làm lại bài</button>
+    </div>
+    <div class="legend">
+      <span><i class="dot"></i> Chưa làm</span>
+      <span><i class="dot ok"></i> Làm đúng</span>
+      <span><i class="dot bad"></i> Làm sai</span>
+    </div>
+    <div class="status" id="saveStatus" aria-live="polite">Bài làm được tự động lưu trên thiết bị này.</div>
+  </section>
 
-<div class="topbar">
-  <button class="btn-restart" id="restartBtn">↻ LÀM LẠI</button>
-  <div class="progressbox">
-    <div><strong id="progressText">Đã hoàn thành 0/14 câu</strong></div>
-    <div class="progressline"><div class="progressfill" id="progressFill"></div></div>
-  </div>
-</div>
+  <section id="quiz" aria-label="Các câu hỏi trắc nghiệm"></section>
 
-<div id="result" class="result" aria-live="polite"></div>
-<main id="quiz" class="question-list"></main>
-
-<div class="bottom">
-  <button class="btn-submit" id="submitBtn">📩 NỘP BÀI – CHẤM ĐIỂM</button>
-  <p class="note">Bài làm được tự động lưu trên thiết bị này. Em có thể quay lại làm tiếp nếu chưa hoàn thành.</p>
-</div>
-</div>
+  <section class="panel bottom-submit">
+    <div id="incomplete" role="alert">Con còn câu chưa làm. Hãy hoàn thành tất cả câu hỏi rồi mới nộp bài nhé!</div>
+    <button class="primary" id="submitBtn" type="button">NỘP BÀI – CHẤM ĐIỂM</button>
+    <div id="result" aria-live="polite"></div>
+  </section>
+</main>
+<footer>Bài ôn tập Toán lớp 1 · Kết quả lưu trên trình duyệt của thiết bị đang sử dụng.</footer>
 <script>
-const originalQuestions = [
- {q:"Dãy số được viết theo thứ tự từ bé đến lớn:",o:["1, 5, 9","9, 5, 1","9, 1, 5"],a:["1, 5, 9"]},
- {q:"Dãy số được viết theo thứ tự lớn dần:",o:["3, 7, 9","9, 7, 3","3, 9, 7"],a:["3, 7, 9"]},
- {q:"Dãy số được viết theo thứ tự từ lớn đến bé:",o:["5, 2, 8","8, 5, 2","2, 5, 8"],a:["8, 5, 2"]},
- {q:"Dãy số được viết theo thứ tự từ bé dần:",o:["3, 7, 10","3, 7, 10","10, 7, 3"],a:["3, 7, 10"]},
- {q:"Dãy số được viết theo thứ tự tăng dần:",o:["4, 7, 0, 3","0, 3, 4, 7","7, 4, 3, 0"],a:["0, 3, 4, 7"]},
- {q:"Dãy số được viết theo thứ tự giảm dần:",o:["7, 0, 9, 3","0, 3, 7, 9","9, 7, 3, 0"],a:["9, 7, 3, 0"]},
- {q:"Dãy số được viết theo thứ tự từ lớn đến bé:",o:["3, 7, 5, 9","3, 5, 7, 9","9, 7, 5, 3"],a:["9, 7, 5, 3"]},
- {q:"Dãy số được viết theo thứ tự bé dần:",o:["5, 2, 8, 1","8, 5, 2, 1","1, 2, 5, 8"],a:["1, 2, 5, 8"]},
- {q:"Dãy số được viết theo thứ tự từ lớn dần:",o:["3, 4, 7, 9","9, 7, 4, 3","4, 3, 9, 7"],a:["3, 4, 7, 9"]},
- {q:"Dãy số được viết theo thứ tự từ lớn đến bé:",o:["1, 5, 9, 7","9, 7, 5, 1","1, 5, 7, 9"],a:["9, 7, 5, 1"]},
- {q:"Số bé nhất có một chữ số là:",o:["1","0","9"],a:["0"]},
- {q:"Số lớn nhất có một chữ số là:",o:["0","10","9"],a:["9"]},
- {q:"Trong các số: 5, 9, 6, 1. Số lớn nhất là:",o:["6","9","1"],a:["9"]},
- {q:"Trong các số: 7, 2, 10, 1. Số bé nhất là:",o:["1","10","9"],a:["1"]}
+/* Giáo viên có thể thêm/sửa câu hỏi trong mảng QUESTIONS bên dưới.
+   correct chứa chỉ số đáp án đúng theo mảng options ban đầu (đếm từ 0).
+   Với câu có hai đáp án đúng, ghi nhiều chỉ số, ví dụ correct:[0,1]. */
+const QUESTIONS = [
+ {id:1,text:"Dãy số được viết theo thứ tự từ bé đến lớn:",options:["1, 5, 9","9, 5, 1","9, 1, 5"],correct:[0]},
+ {id:2,text:"Dãy số được viết theo thứ tự lớn dần:",options:["3, 7, 9","9, 7, 3","3, 9, 7"],correct:[0]},
+ {id:3,text:"Dãy số được viết theo thứ tự từ lớn đến bé:",options:["5, 2, 8","8, 5, 2","2, 5, 8"],correct:[1]},
+ {id:4,text:"Dãy số được viết theo thứ tự từ bé dần:",options:["3, 7, 10","3, 7, 10","10, 7, 3"],correct:[0,1]},
+ {id:5,text:"Dãy số được viết theo thứ tự tăng dần:",options:["4, 7, 0, 3","0, 3, 4, 7","7, 4, 3, 0"],correct:[1]},
+ {id:6,text:"Dãy số được viết theo thứ tự giảm dần:",options:["7, 0, 9, 3","0, 3, 7, 9","9, 7, 3, 0"],correct:[2]},
+ {id:7,text:"Dãy số được viết theo thứ tự từ lớn đến bé:",options:["3, 7, 5, 9","3, 5, 7, 9","9, 7, 5, 3"],correct:[2]},
+ {id:8,text:"Dãy số được viết theo thứ tự bé dần:",options:["5, 2, 8, 1","8, 5, 2, 1","1, 2, 5, 8"],correct:[1]},
+ {id:9,text:"Dãy số được viết theo thứ tự tăng dần:",options:["3, 4, 7, 9","9, 7, 4, 3","4, 3, 9, 7"],correct:[0]},
+ {id:10,text:"Dãy số được viết theo thứ tự từ lớn đến bé:",options:["1, 5, 9, 7","9, 7, 5, 1","1, 5, 7, 9"],correct:[1]},
+ {id:11,text:"Số bé nhất có một chữ số là:",options:["1","0","9"],correct:[1]},
+ {id:12,text:"Số lớn nhất có một chữ số là:",options:["0","10","9"],correct:[2]},
+ {id:13,text:"Trong các số: 5, 9, 6, 1. Số lớn nhất là:",options:["6","9","1"],correct:[1]},
+ {id:14,text:"Trong các số: 7, 2, 10, 1. Số bé nhất là:",options:["1","10","9"],correct:[0]}
 ];
+const STORE_KEY = "ntp_cki_toan_lop1_v1";
+const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+let order = [], answerMap = {}, submitted = false, displayOptions = {};
+const quiz = document.getElementById("quiz");
+const progress = document.getElementById("progress");
+const result = document.getElementById("result");
+const incomplete = document.getElementById("incomplete");
 
-const STORAGE_KEY = "onTapToanLop1_v1";
-let questions = [];
-let answers = {};
-let submitted = false;
-
-function shuffle(arr){
-  const a=[...arr];
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
-}
-function freshQuiz(){
-  questions=shuffle(originalQuestions.map((item,index)=>({
-    ...item, id:index, o:shuffle(item.o)
-  })));
-  answers={}; submitted=false;
-  save(); render();
+function newOrder(){
+  order = shuffle(QUESTIONS.map(q=>q.id));
+  displayOptions = {};
+  QUESTIONS.forEach(q=>displayOptions[q.id]=shuffle(q.options.map((_,i)=>i)));
 }
 function save(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify({questions,answers,submitted:false}));
+  try{
+    localStorage.setItem(STORE_KEY,JSON.stringify({order,answerMap,submitted,displayOptions}));
+    document.getElementById("saveStatus").textContent="✓ Đã tự động lưu bài làm trên thiết bị này.";
+  }catch(e){
+    document.getElementById("saveStatus").textContent="Trình duyệt không cho phép lưu tự động. Đừng xóa dữ liệu trình duyệt khi đang làm bài.";
+  }
 }
 function load(){
   try{
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if(saved && Array.isArray(saved.questions) && saved.questions.length===originalQuestions.length){
-      questions=saved.questions;answers=saved.answers||{};submitted=false;return true;
+    const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+    if(saved && Array.isArray(saved.order) && saved.order.length===QUESTIONS.length){
+      order=saved.order; answerMap=saved.answerMap||{}; submitted=!!saved.submitted;
+      displayOptions=saved.displayOptions||{};
+      QUESTIONS.forEach(q=>{if(!Array.isArray(displayOptions[q.id]))displayOptions[q.id]=shuffle(q.options.map((_,i)=>i));});
+      return;
     }
   }catch(e){}
-  return false;
-}
-function isCorrect(q){
-  return q.a.includes(answers[q.id]);
+  newOrder();
 }
 function render(){
-  const quiz=document.getElementById("quiz");
   quiz.innerHTML="";
-  questions.forEach((q,index)=>{
-    const chosen=answers[q.id];
-    const done=chosen!==undefined;
-    const correct=done && isCorrect(q);
-    const card=document.createElement("section");
-    card.className="question "+(!done?"unanswered":correct?"correct":"wrong");
-    const head=document.createElement("div");head.className="qhead";
-    const num=document.createElement("div");num.className="qnum";num.textContent=index+1;
-    const title=document.createElement("div");title.className="qtext";title.textContent=q.q;
-    head.append(num,title);card.append(head);
+  order.forEach((id,index)=>{
+    const q=QUESTIONS.find(item=>item.id===id);
+    const selected=answerMap[id];
+    const done=selected!==undefined && selected!==null;
+    const isCorrect=done && q.correct.includes(selected);
+    const card=document.createElement("article");
+    card.className="question "+(submitted?(isCorrect?"correct":"wrong"):(done?"":"unanswered"));
+    const title=document.createElement("div");title.className="qtitle";
+    title.innerHTML='<span class="qnum">'+(index+1)+'</span>'+q.text;card.appendChild(title);
     const opts=document.createElement("div");opts.className="options";
-    q.o.forEach((option,i)=>{
-      const btn=document.createElement("button");
-      btn.type="button";btn.className="option"+(chosen===option?" selected":"");
-      btn.textContent=String.fromCharCode(65+i)+". "+option;
-      btn.disabled=submitted;
-      btn.addEventListener("click",()=>{answers[q.id]=option;save();render();});
-      opts.append(btn);
+    displayOptions[id].forEach((originalIndex,oi)=>{
+      const b=document.createElement("button");b.type="button";b.className="option";
+      const isRight=q.correct.includes(originalIndex);
+      if(!submitted && selected===originalIndex)b.classList.add("selected");
+      if(submitted && isRight)b.classList.add("correct-answer");
+      if(submitted && selected===originalIndex && !isRight)b.classList.add("wrong-answer");
+      b.innerHTML='<span class="letter">'+String.fromCharCode(65+oi)+'.</span><span></span>';
+      b.querySelector("span:last-child").textContent=q.options[originalIndex];
+      b.disabled=submitted;
+      b.addEventListener("click",()=>{
+        if(submitted)return;
+        answerMap[id]=originalIndex;incomplete.style.display="none";save();render();
+      });
+      opts.appendChild(b);
     });
-    card.append(opts);
-    const fb=document.createElement("div");fb.className="feedback";
-    if(!done){fb.textContent="Chưa làm";fb.classList.add("pending");}
-    else if(correct){fb.textContent="✓ Chính xác!";fb.classList.add("good");}
-    else{fb.textContent="✗ Chưa đúng";fb.classList.add("bad");}
-    card.append(fb);quiz.append(card);
+    card.appendChild(opts);
+    const status=document.createElement("div");status.className="feedback";
+    if(submitted){
+      status.classList.add(isCorrect?"good":"bad");
+      status.textContent=isCorrect?"✓ Chính xác!":"✗ Chưa đúng. Đáp án đúng được tô màu xanh.";
+    }else{
+      status.className="status";status.textContent=done?"Đã chọn đáp án.":"Con chưa làm câu này.";
+    }
+    card.appendChild(status);quiz.appendChild(card);
   });
-  updateProgress();
+  const count=Object.keys(answerMap).filter(k=>answerMap[k]!==null && answerMap[k]!==undefined).length;
+  progress.textContent="Đã làm: "+count+"/"+QUESTIONS.length+" câu";
+  if(submitted)showResult();
 }
-function updateProgress(){
-  const count=Object.keys(answers).length;
-  document.getElementById("progressText").textContent=`Đã hoàn thành ${count}/${questions.length} câu`;
-  document.getElementById("progressFill").style.width=(count/questions.length*100)+"%";
+function showResult(){
+  const total=QUESTIONS.filter(q=>q.correct.includes(answerMap[q.id])).length;
+  result.style.display="block";
+  result.innerHTML="<h2>🎉 Kết quả của con</h2><strong>"+total+"/"+QUESTIONS.length+" điểm</strong><p>Con đã trả lời đúng "+total+" câu và sai "+(QUESTIONS.length-total)+" câu.</p>";
 }
+function retry(){
+  if(!confirm("Con muốn làm lại từ đầu? Bài làm hiện tại sẽ được xóa."))return;
+  answerMap={};submitted=false;newOrder();result.style.display="none";incomplete.style.display="none";save();render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("retryTop").addEventListener("click",retry);
+document.getElementById("resumeBtn").addEventListener("click",()=>{render();window.scrollTo({top:0,behavior:"smooth"});});
 document.getElementById("submitBtn").addEventListener("click",()=>{
-  const missing=questions.filter(q=>answers[q.id]===undefined);
+  if(submitted){showResult();return;}
+  const missing=QUESTIONS.filter(q=>answerMap[q.id]===undefined || answerMap[q.id]===null);
   if(missing.length){
-    const nums=missing.map(q=>questions.indexOf(q)+1).join(", ");
-    alert(`Em còn ${missing.length} câu chưa làm (câu ${nums}). Hãy hoàn thành tất cả câu hỏi rồi nộp bài nhé!`);
-    const first=missing[0];
-    const el=[...document.querySelectorAll(".question")][questions.indexOf(first)];
-    el?.scrollIntoView({behavior:"smooth",block:"center"});
+    incomplete.style.display="block";
+    const first=quiz.querySelectorAll(".question")[order.indexOf(missing[0].id)];
+    if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
-  const right=questions.filter(isCorrect).length;
-  const wrong=questions.length-right;
-  const result=document.getElementById("result");
-  result.style.display="block";
-  result.innerHTML=`<h2>🎉 KẾT QUẢ CỦA EM</h2><div class="score">${right}/${questions.length} điểm</div><p>✅ Số câu đúng: <strong>${right}</strong></p><p>❌ Số câu sai: <strong>${wrong}</strong></p><p>${right===questions.length?"Xuất sắc! Em đã trả lời đúng tất cả câu hỏi!": "Cố gắng ôn tập và luyện thêm nhé!"}</p>`;
-  document.getElementById("submitBtn").disabled=true;
-  document.getElementById("submitBtn").textContent="ĐÃ NỘP BÀI";
-  document.getElementById("submitBtn").style.opacity=".65";
-  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  // Sau khi chấm, hiển thị đáp án đúng của từng câu
-  questions.forEach((q,index)=>{
-    if(!isCorrect(q)){
-      const card=document.querySelectorAll(".question")[index];
-      const fb=card.querySelector(".feedback");
-      fb.textContent="✗ Đáp án đúng: "+q.a[0];
-    }
-  });
-  localStorage.removeItem(STORAGE_KEY);
-  result.scrollIntoView({behavior:"smooth",block:"center"});
+  submitted=true;save();render();result.scrollIntoView({behavior:"smooth",block:"center"});
 });
-document.getElementById("restartBtn").addEventListener("click",()=>{
-  if(confirm("Em muốn làm lại từ đầu với thứ tự câu hỏi và đáp án được đảo mới chứ?")){
-    document.getElementById("result").style.display="none";
-    const submit=document.getElementById("submitBtn");
-    submit.disabled=false;submit.textContent="📩 NỘP BÀI – CHẤM ĐIỂM";submit.style.opacity="1";
-    freshQuiz();window.scrollTo({top:0,behavior:"smooth"});
-  }
-});
-if(!load()) freshQuiz(); else render();
+load();render();
 </script>
 </body>
 </html>
